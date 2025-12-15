@@ -86,7 +86,7 @@ final class AdminEventController extends AbstractController
     }
 
     #[Route('/show/{id}', name: 'app_admin_show_event', requirements: ['id' => '\d+'])]
-    public function showEvent(Event $event, EntityManagerInterface $entityManager, Request $request): Response
+    public function showEvent(Event $event, Request $request): Response
     {
         $jsonCoordinates = $this->serializer->serialize(
             $event,
