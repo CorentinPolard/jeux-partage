@@ -2,7 +2,6 @@
 
 namespace App\Form;
 
-use Dom\Text;
 use App\Entity\Category;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;

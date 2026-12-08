@@ -19,8 +19,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Mercure\HubInterface;
-use Symfony\Component\Mercure\Update;
 
 #[Route('/events')]
 final class EventController extends AbstractController
@@ -78,7 +76,6 @@ final class EventController extends AbstractController
     }
 
     #[Route('/show/{id}', name: 'app_show_event', requirements: ['id' => '\d+'])]
-    // public function showEvent(Event $event, EntityManagerInterface $entityManager, Request $request): Response
     public function showEvent(Event $event, Request $request): Response
     {
         $user = $this->getUser();
