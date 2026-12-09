@@ -1,25 +1,59 @@
 @font-face {
     font-family: 'DM Serif Display';
     src: url('../fonts/DM_Serif_Display/DMSerifDisplay-Regular.ttf') format('truetype');
-    font-weight: normal;
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 
 :root {
-    --font-base: 'Nunito', sans-serif;
-    --font-heading: 'Dm Serif Display';
+    color-scheme: light;
 
-    --primary-text-color: #000000;
+    --font-base: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-heading: 'DM Serif Display', Georgia, serif;
 
-    --header-footer-background-color: #632024;
-    --button-background-color: #632024;
+    --color-ink: #292725;
+    --color-muted: #655c55;
+    --color-brand: #632024;
+    --color-brand-hover: #4d171b;
+    --color-brand-soft: #f2e4df;
+    --color-background: #f8f5ed;
+    --color-surface: #fffdf8;
+    --color-surface-alt: #ead9c2;
+    --color-border: #ded3c2;
+    --color-success: #315d43;
+    --color-success-soft: #e7f2e9;
+    --color-danger: #9c2f2f;
+    --color-danger-soft: #f8e8e5;
+    --color-info: #294866;
+    --color-info-soft: #e7eff6;
 
-    --secondary-text-color: #F9F6E1;
-    --title-text-color: #25344F;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
 
-    --primary-background-color: #F9F6E1;
-    --secondary-background-color: #D5B893;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-pill: 999px;
+
+    --shadow-sm: 0 2px 8px rgb(41 39 37 / 7%);
+    --shadow-md: 0 10px 28px rgb(41 39 37 / 10%);
+    --shadow-lg: 0 20px 50px rgb(41 39 37 / 14%);
+    --focus-ring: 0 0 0 3px rgb(99 32 36 / 24%);
+
+    /* Compatibility aliases for existing page styles. */
+    --primary-text-color: var(--color-ink);
+    --secondary-text-color: #fffaf1;
+    --title-text-color: var(--color-brand);
+    --primary-background-color: var(--color-background);
+    --secondary-background-color: var(--color-surface-alt);
+    --header-footer-background-color: var(--color-brand);
+    --button-background-color: var(--color-brand);
 
     font-size: 16px;
 }

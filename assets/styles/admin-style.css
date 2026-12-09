@@ -1,104 +1,125 @@
 body {
-    background-color: var(--primary-background-color);
     display: flex;
-    flex-direction: row;
+    min-height: 100vh;
+    background: var(--color-background);
 }
 
 h1 {
+    width: 100%;
     text-align: center;
 }
 
 .nav-container {
     position: sticky;
+    z-index: 10;
     top: 0;
-    left: 0;
-    width: 300px;
-    height: 100vh;
     display: flex;
+    width: 270px;
+    height: 100vh;
+    flex: 0 0 270px;
     flex-direction: column;
     align-items: center;
-    gap: 50px;
-    background-color: var(--secondary-background-color);
-    padding: 20px;
+    gap: var(--space-5);
+    overflow-y: auto;
+    padding: var(--space-5) var(--space-4);
+    background: var(--color-brand);
+    box-shadow: var(--shadow-md);
 }
 
-.logo {
-    width: 150px;
-    height: auto;
+.nav-container .logo {
+    width: 140px;
 }
 
-.nav-container ul {
+.nav-container nav {
+    width: 100%;
+}
+
+.nav-container .nav-list {
     display: flex;
+    width: 100%;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-1);
     list-style: none;
 }
 
 .nav-container li {
-    padding: 10px;
+    padding: 0;
 }
 
 .nav-container a {
+    display: block;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-sm);
+    color: var(--secondary-text-color);
+    font-size: 1rem;
     text-decoration: none;
+    transition: background-color 160ms ease;
 }
 
-.nav-container a:hover {
-    color: var(--header-footer-background-color);
+.nav-container a:hover,
+.nav-container a:focus-visible {
+    background: rgb(255 250 241 / 12%);
+    color: #fffaf1;
 }
 
 main {
-    flex: 1;
     display: flex;
+    min-width: 0;
+    flex: 1;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
-    padding: 20px 20px 60px 20px;
+    gap: var(--space-4);
+    padding: clamp(1rem, 3vw, 2rem);
 }
 
 .admin-intro,
-label,
-.nav-container a {
-    font-size: 1.5rem;
+section p {
+    color: var(--color-ink);
 }
 
-section p,
-main a {
-    font-size: 1.2rem;
+.admin-intro {
+    font-size: 1.15rem;
 }
 
-section p,
-.admin-intro,
-label,
-.nav-container a,
-th,
-td {
-    color: var(--primary-text-color);
+main a,
+section p {
+    font-size: 1rem;
 }
 
 table {
+    display: block;
     width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-top: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    border-collapse: separate;
+    border-spacing: 0;
 }
 
 th,
 td {
-    border: 1px solid var(--primary-text-color);
-    padding: 10px;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-ink);
     text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: var(--color-surface-alt);
+    font-weight: 700;
+}
+
+tr:last-child td {
+    border-bottom: 0;
 }
 
 td a {
-    color: var(--primary-text-color);
-}
-
-th,
-tr:nth-child(even) {
-    background-color: var(--secondary-background-color);
-}
-
-tr:nth-child(odd) {
-    background-color: var(--primary-background-color);
+    color: var(--color-brand);
 }
 
 /* Game */
@@ -111,45 +132,54 @@ tr:nth-child(odd) {
 .game-category,
 .game-details {
     width: 100%;
-    padding: 10px 40px;
+    padding: var(--space-3) clamp(0rem, 4vw, 2.5rem);
 }
 
-
-/* actions */
+/* Actions */
 .admin-actions a {
     text-decoration: none;
+}
+
+.admin-action,
+.games-admin-action {
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+    transition: transform 160ms ease;
 }
 
 .admin-action {
     max-width: 30px;
     max-height: 30px;
-    cursor: pointer;
-    width: 100%;
-    height: auto;
-}
-
-.delete-button {
-    background: none;
-    padding: 0;
 }
 
 .games-admin-action {
     max-width: 50px;
     max-height: 50px;
-    cursor: pointer;
-    width: 100%;
-    height: auto;
 }
 
+.admin-action:hover,
+.games-admin-action:hover {
+    transform: scale(1.08);
+}
 
-/* Single Event et single User */
+.delete-button {
+    background: transparent;
+}
+
+.delete-button:hover {
+    background: var(--color-danger-soft);
+    box-shadow: none;
+}
+
+/* Single event and user */
 .single-event-container,
 .single-user-container {
-    max-width: 800px;
-    width: 100%;
     display: flex;
+    width: 100%;
+    max-width: 800px;
     flex-direction: column;
-    gap: 40px;
+    gap: var(--space-5);
 }
 
 .event-details-container {
@@ -157,41 +187,37 @@ tr:nth-child(odd) {
     flex-flow: row wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 100px;
+    gap: var(--space-5);
 }
 
-
-/* jeux et images singleEvent */
+/* Games */
 .game-link {
+    color: var(--color-ink);
     text-decoration: none;
-    color: var(--primary-text-color);
 }
 
 .games-section {
     display: flex;
     flex-flow: row wrap;
-    gap: 20px;
-    padding: 10px 20px;
+    gap: var(--space-4);
+    padding: var(--space-2);
 }
 
-
-/* Form and inputs */
+/* Forms */
 form {
     max-width: 600px;
-    width: 100%;
 }
 
 #chat-form {
     max-width: none;
 }
 
-
 /* Profile */
 .biography {
     max-width: 100%;
     max-height: 250px;
-    word-break: break-all;
     overflow: auto;
+    overflow-wrap: anywhere;
 }
 
 /* Messages */
@@ -200,9 +226,9 @@ form {
 }
 
 .messages-table {
+    width: 100%;
     margin: 0;
     table-layout: fixed;
-    width: 100%;
 }
 
 .messages-table th,
@@ -224,4 +250,38 @@ form {
 .messages-table th:nth-child(5),
 .messages-table td:nth-child(5) {
     width: 10%;
+}
+
+@media (max-width: 800px) {
+    body {
+        flex-direction: column;
+    }
+
+    .nav-container {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex: 0 0 auto;
+        gap: var(--space-3);
+        overflow: visible;
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .nav-container > a {
+        align-self: flex-start;
+    }
+
+    .nav-container .logo {
+        width: 100px;
+    }
+
+    .nav-container .nav-list {
+        flex-flow: row wrap;
+        justify-content: center;
+    }
+
+    .nav-container a {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.95rem;
+    }
 }
