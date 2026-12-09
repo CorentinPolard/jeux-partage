@@ -6,3 +6,7 @@ mercure:
             jwt:
                 secret: '%env(MERCURE_JWT_SECRET)%'
                 publish: '*'
+                claims:
+                    iss: 'http://127.0.0.1:3000'
+                    sub: 'mercure-publisher'
+                    client_id: 'ton-application'
